@@ -1,0 +1,23 @@
+[Unit]
+Description=Hub: dashboard, API, WebSocket, webhooks, upstream link
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/hub/env
+ExecStart=/usr/local/bin/hub
+WorkingDirectory=/usr/local/share/hub
+Restart=always
+RestartSec=2
+TimeoutStopSec=10
+
+# Sandbox: own throwaway user, read-only system, capped memory
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=96M
+
+[Install]
+WantedBy=multi-user.target
